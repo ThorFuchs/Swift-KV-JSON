@@ -1,0 +1,17 @@
+{
+  "format": "swift-kv-json-migration-v1",
+  "historicalCommit": "241857cd50b7cf884523e558ea680ce81e1e2d9f",
+  "historicalRepository": "ThorFuchs/Swift-KV",
+  "historicalTree": "14f4090fdee8652f2ed99cf7070ede8a6a63e675",
+  "packageManifestSHA256": "843bdc5d38c8b95ff3e10937ed2e36a1723272f28d011ee9ac521e4f8aaf0986",
+  "phase": "standalone candidate; no merge or release",
+  "sourceAndTestSHA256": {
+    "Sources/KVJSON/KVJSON.docc/ExchangeContract.md": "4f7bb7439aa5dbf4951f4eb8a0456c7ef35d5e93364c735b4678a921d8fc042f",
+    "Sources/KVJSON/KVJSON.docc/GettingStarted.md": "fa09de0c5a2c1e074611ed5d1816ce3a36baf768d74b94b8b6776f1379b97a0e",
+    "Sources/KVJSON/KVJSON.docc/KVJSON.md": "fe3e868029f0a8298a095053e4fc0504dd93e6e146f77376931ed681ee80f9f3",
+    "Sources/KVJSON/KVJSON.swift": "137c39d20dd325e0257b71c3dbdfb53d59e65ef909dcdfe36185b2acc29d7621",
+    "Tests/KVJSONFoundationTests/FoundationTests.swift": "ff5f740722aedce9e6f1a335a82bf9d502b0e981d751c9284f771de10c3f6e95",
+    "Tests/KVJSONTests/CodecTests.swift": "51f98c5362b9f906019fd6f46664d20b3f0b898ad618b0f31e06ae9ebad8a7b4",
+    "Tests/KVJSONTests/Fixtures/golden.json": "ab44614102dcd6e6d047d4a9327b245b362da89a9cd24f14470a0e7d4d5c1c78"
+  }
+}

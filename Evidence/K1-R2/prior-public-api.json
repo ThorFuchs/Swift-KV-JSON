@@ -1,0 +1,166 @@
+{
+  "compiler": "6.4.2",
+  "format": "swift-kv-k1-r2-api-inventory-v1",
+  "symbols": [
+    {
+      "declaration": "struct KVJSONCodec",
+      "identifier": "s:6KVJSON11KVJSONCodecV",
+      "path": "KVJSONCodec"
+    },
+    {
+      "declaration": "let jsonLimits: JSONLimits",
+      "identifier": "s:6KVJSON11KVJSONCodecV10jsonLimits4JSON10JSONLimitsVvp",
+      "path": "KVJSONCodec/jsonLimits"
+    },
+    {
+      "declaration": "func decode(_ text: String) throws(KVJSONError) -> KVMap<JSON>",
+      "identifier": "s:6KVJSON11KVJSONCodecV6decodey2KV5KVMapVy4JSONAHOGSSAA11KVJSONErrorOYKF",
+      "path": "KVJSONCodec/decode(_:)"
+    },
+    {
+      "declaration": "func decode(_ bytes: [UInt8]) throws(KVJSONError) -> KVMap<JSON>",
+      "identifier": "s:6KVJSON11KVJSONCodecV6decodey2KV5KVMapVy4JSONAHOGSays5UInt8VGAA11KVJSONErrorOYKF",
+      "path": "KVJSONCodec/decode(_:)"
+    },
+    {
+      "declaration": "func encode(_ map: KVMap<JSON>) throws(KVJSONError) -> [UInt8]",
+      "identifier": "s:6KVJSON11KVJSONCodecV6encodeySays5UInt8VG2KV5KVMapVy4JSONAKOGAA11KVJSONErrorOYKF",
+      "path": "KVJSONCodec/encode(_:)"
+    },
+    {
+      "declaration": "static let format: String",
+      "identifier": "s:6KVJSON11KVJSONCodecV6formatSSvpZ",
+      "path": "KVJSONCodec/format"
+    },
+    {
+      "declaration": "init(mapLimits: KVLimits = .default, jsonLimits: JSONLimits = .balanced) throws(KVJSONError)",
+      "identifier": "s:6KVJSON11KVJSONCodecV9mapLimits04jsonD0AC2KV8KVLimitsV_4JSON10JSONLimitsVtAA11KVJSONErrorOYKcfc",
+      "path": "KVJSONCodec/init(mapLimits:jsonLimits:)"
+    },
+    {
+      "declaration": "let mapLimits: KVLimits",
+      "identifier": "s:6KVJSON11KVJSONCodecV9mapLimits2KV8KVLimitsVvp",
+      "path": "KVJSONCodec/mapLimits"
+    },
+    {
+      "declaration": "enum KVJSONError",
+      "identifier": "s:6KVJSON11KVJSONErrorO",
+      "path": "KVJSONError"
+    },
+    {
+      "declaration": "case stagingArrayLimit(maximum: UInt64)",
+      "identifier": "s:6KVJSON11KVJSONErrorO17stagingArrayLimityACs6UInt64V_tcACmF",
+      "path": "KVJSONError/stagingArrayLimit(maximum:)"
+    },
+    {
+      "declaration": "case unexpectedJSONFailure(stage: KVJSONStage)",
+      "identifier": "s:6KVJSON11KVJSONErrorO21unexpectedJSONFailureyAcA11KVJSONStageO_tcACmF",
+      "path": "KVJSONError/unexpectedJSONFailure(stage:)"
+    },
+    {
+      "declaration": "case json(stage: KVJSONStage, failure: JSONFailure)",
+      "identifier": "s:6KVJSON11KVJSONErrorO4jsonyAcA11KVJSONStageO_4JSON11JSONFailureVtcACmF",
+      "path": "KVJSONError/json(stage:failure:)"
+    },
+    {
+      "declaration": "case entry(index: Int, reason: KVJSONEntryError)",
+      "identifier": "s:6KVJSON11KVJSONErrorO5entryyACSi_AA16KVJSONEntryErrorOtcACmF",
+      "path": "KVJSONError/entry(index:reason:)"
+    },
+    {
+      "declaration": "case mapping(index: Int?, error: KVError)",
+      "identifier": "s:6KVJSON11KVJSONErrorO7mappingyACSiSg_2KV7KVErrorOtcACmF",
+      "path": "KVJSONError/mapping(index:error:)"
+    },
+    {
+      "declaration": "case envelope(KVJSONEnvelopeError)",
+      "identifier": "s:6KVJSON11KVJSONErrorO8envelopeyAcA19KVJSONEnvelopeErrorOcACmF",
+      "path": "KVJSONError/envelope(_:)"
+    },
+    {
+      "declaration": "case cancelled",
+      "identifier": "s:6KVJSON11KVJSONErrorO9cancelledyA2CmF",
+      "path": "KVJSONError/cancelled"
+    },
+    {
+      "declaration": "enum KVJSONStage",
+      "identifier": "s:6KVJSON11KVJSONStageO",
+      "path": "KVJSONStage"
+    },
+    {
+      "declaration": "case construction",
+      "identifier": "s:6KVJSON11KVJSONStageO12constructionyA2CmF",
+      "path": "KVJSONStage/construction"
+    },
+    {
+      "declaration": "case configuration",
+      "identifier": "s:6KVJSON11KVJSONStageO13configurationyA2CmF",
+      "path": "KVJSONStage/configuration"
+    },
+    {
+      "declaration": "case parsing",
+      "identifier": "s:6KVJSON11KVJSONStageO7parsingyA2CmF",
+      "path": "KVJSONStage/parsing"
+    },
+    {
+      "declaration": "case writing",
+      "identifier": "s:6KVJSON11KVJSONStageO7writingyA2CmF",
+      "path": "KVJSONStage/writing"
+    },
+    {
+      "declaration": "enum KVJSONEntryError",
+      "identifier": "s:6KVJSON16KVJSONEntryErrorO",
+      "path": "KVJSONEntryError"
+    },
+    {
+      "declaration": "case keyNotString",
+      "identifier": "s:6KVJSON16KVJSONEntryErrorO12keyNotStringyA2CmF",
+      "path": "KVJSONEntryError/keyNotString"
+    },
+    {
+      "declaration": "case notPair",
+      "identifier": "s:6KVJSON16KVJSONEntryErrorO7notPairyA2CmF",
+      "path": "KVJSONEntryError/notPair"
+    },
+    {
+      "declaration": "enum KVJSONEnvelopeError",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO",
+      "path": "KVJSONEnvelopeError"
+    },
+    {
+      "declaration": "case missingFormat",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO13missingFormatyA2CmF",
+      "path": "KVJSONEnvelopeError/missingFormat"
+    },
+    {
+      "declaration": "case rootNotObject",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO13rootNotObjectyA2CmF",
+      "path": "KVJSONEnvelopeError/rootNotObject"
+    },
+    {
+      "declaration": "case missingEntries",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO14missingEntriesyA2CmF",
+      "path": "KVJSONEnvelopeError/missingEntries"
+    },
+    {
+      "declaration": "case entriesNotArray",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO15entriesNotArrayyA2CmF",
+      "path": "KVJSONEnvelopeError/entriesNotArray"
+    },
+    {
+      "declaration": "case formatNotString",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO15formatNotStringyA2CmF",
+      "path": "KVJSONEnvelopeError/formatNotString"
+    },
+    {
+      "declaration": "case unexpectedMember",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO16unexpectedMemberyA2CmF",
+      "path": "KVJSONEnvelopeError/unexpectedMember"
+    },
+    {
+      "declaration": "case unsupportedFormat",
+      "identifier": "s:6KVJSON19KVJSONEnvelopeErrorO17unsupportedFormatyA2CmF",
+      "path": "KVJSONEnvelopeError/unsupportedFormat"
+    }
+  ]
+}
