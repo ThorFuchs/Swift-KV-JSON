@@ -1,0 +1,23 @@
+{
+  "originHash" : "843bdc5d38c8b95ff3e10937ed2e36a1723272f28d011ee9ac521e4f8aaf0986",
+  "pins" : [
+    {
+      "identity" : "swift-json",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-JSON.git",
+      "state" : {
+        "revision" : "7ee839c95df0f92c93d22e9e26e04f82fd29e83f",
+        "version" : "1.13.0"
+      }
+    },
+    {
+      "identity" : "swift-kv",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ThorFuchs/Swift-KV.git",
+      "state" : {
+        "revision" : "468458449d6f92bfd7fec24d10967b7883878571"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -60,3 +60,10 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Qualification output (receipts are committed explicitly under Evidence).
+.qualification/
+__pycache__/
+*.pyc
+.DS_Store
+.swiftpm/

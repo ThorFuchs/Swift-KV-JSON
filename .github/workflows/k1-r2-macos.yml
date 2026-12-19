@@ -1,0 +1,35 @@
+name: KVJSON standalone Apple native qualification
+on:
+  push:
+    branches:
+      - work/k1-r2-distribution
+    paths:
+      - '.github/workflows/k1-r2-macos.yml'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Tools/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -B Tools/qualify.py --output-dir .qualification/apple-native
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: standalone-macos-${{ github.sha }}
+          path: |
+            .qualification/apple-native/qualification.json
+            .qualification/apple-native/*.log
+          if-no-files-found: error
+          retention-days: 14
