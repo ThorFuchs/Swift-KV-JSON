@@ -2,7 +2,7 @@ name: KVJSON standalone Apple native qualification
 on:
   push:
     branches:
-      - work/k1-r2-distribution
+      - work/k1-r2-*
     paths:
       - '.github/workflows/k1-r2-macos.yml'
       - 'Package.swift'

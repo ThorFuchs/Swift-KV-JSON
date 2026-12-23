@@ -162,8 +162,11 @@ let package = Package(name: "KVJSONRemoteWitness", platforms: [.macOS(.v15), .iO
         target = json.loads(run("target", tool("swiftc") + ["-print-target-info"]))["target"]["triple"]
         graphs = out/"symbols"
         graphs.mkdir()
+        # Unlike swiftc, the extractor doesn't infer an SDK on macOS.
+        sdk = (["-sdk", run("sdk-path", ["xcrun", "--sdk", "macosx", "--show-sdk-path"]).strip()]
+               if platform.system() == "Darwin" else [])
         run("symbols", tool("swift-symbolgraph-extract") + ["-module-name", "KVJSON", "-I", module,
-             "-I", module/"Modules", "-target", target, "-minimum-access-level", "public",
+             "-I", module/"Modules", *sdk, "-target", target, "-minimum-access-level", "public",
              "-skip-synthesized-members", "-output-dir", graphs])
         symbols = []
         for g in graphs.glob("*.symbols.json"):
