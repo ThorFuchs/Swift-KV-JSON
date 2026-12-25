@@ -15,7 +15,7 @@ let fromText: (String) throws(KVJSONError) -> KVMap<JSON> = codec.decode
 let input = #"{"format":"swift-kv/1","entries":[["é",{"b":9007199254740993123456789,"a":[-0,1.00]}],["a",false],["e\u0301",null],["A",""]]}"#
 let map = try fromText(input)
 requiresSendable(map)
-let expected = #"{"entries":[["A",""],["a",false],["é",null],["é",{"a":[0,1],"b":9007199254740993123456789}]],"format":"swift-kv/1"}"#
+let expected = #"{"entries":[["A",""],["a",false],["é",null],["é",{"a":[0,1],"b":9.007199254740993123456789e+24}]],"format":"swift-kv/1"}"#
 let bytes = try encode(map)
 precondition(bytes == Array(expected.utf8))
 let decoded = try fromBytes(bytes)

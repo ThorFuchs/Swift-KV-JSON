@@ -31,8 +31,10 @@ ordering but is failure-atomic (no map returned on failure).
 
 Encode entries in unsigned UTF-8 key order; use Swift-JSON strict compact
 JSONWriter with scalar object-key order and normalized exact decimal spelling.
-Swift-JSON 2 spells 1000 as `1000`; Swift-JSON 1 wrote `1e3`. Both decode to the
-same value, so bytes are only comparable between the same Swift-JSON major version.
+Swift-JSON 2 writes plain decimals, with an exponent only beyond 21 integer digits or
+below 10^-6: `1000`, `9.007199254740993123456789e+24`. Swift-JSON 1 wrote `1e3` and
+`9007199254740993123456789`. The values are equal, so bytes are only comparable
+between the same Swift-JSON major version.
 Same admitted semantic map with same limits and writer version MUST yield the
 same bytes, independent of insertion order or numeric lexeme; nested objects
 are compared by their semantic JSON equality, arrays preserve element order.
