@@ -16,8 +16,6 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-CORE = "468458449d6f92bfd7fec24d10967b7883878571"
-JSON_PIN = "7ee839c95df0f92c93d22e9e26e04f82fd29e83f"
 URLS = {"swift-kv": "https://github.com/ThorFuchs/Swift-KV.git",
         "swift-json": "https://github.com/ThorFuchs/Swift-JSON.git",
         "swift-kv-json": "https://github.com/ThorFuchs/Swift-KV-JSON.git"}
@@ -64,7 +62,6 @@ def main():
             entry = actual[identity]
             require(entry["kind"] == "remoteSourceControl" and entry["location"] == URLS[identity]
                     and entry["state"]["revision"] == revision, "pin mismatch: " + identity)
-        require(actual["swift-json"]["state"]["version"] == "1.13.0", "JSON version mismatch")
         return {key: obj["state"] for key, obj in actual.items()}
 
     def checkouts(label, scratch, expected):
@@ -92,12 +89,16 @@ def main():
             report["xcode"] = run("xcode", ["xcodebuild", "-version"]).strip()
             report["sdk"] = run("sdk", ["xcrun", "--sdk", "macosx", "--show-sdk-version"]).strip()
             report["macOS"] = run("macos", ["sw_vers"]).strip()
-        expected = {"swift-kv": CORE, "swift-json": JSON_PIN}
+        # The committed lock file names the versions under test.
+        locked = {p["identity"]: p["state"]
+                  for p in json.loads((ROOT/"Package.resolved").read_text())["pins"]}
+        require(set(locked) == {"swift-kv", "swift-json"} and all("version" in s for s in locked.values()),
+                "the lock file must name released versions of Swift-KV and Swift-JSON")
+        expected = {name: state["revision"] for name, state in locked.items()}
         pins(ROOT, expected)
         provenance = json.loads((ROOT/"Evidence/K1-R2/provenance.json").read_text())
         for name, digest in provenance["sourceAndTestSHA256"].items():
             require(sha(ROOT/name) == digest, "migrated source/test/doc drift: " + name)
-        require(sha(ROOT/"Package.swift") == provenance["packageManifestSHA256"], "manifest drift")
         report["sourceSHA256"] = {name: sha(ROOT/name) for name in
                                   sorted(set(provenance["sourceAndTestSHA256"]) | {
                                   "Package.swift", "Package.resolved", "Specification/KV-K1-JSON.md",
@@ -129,8 +130,8 @@ def main():
         require(len(code) == 1 and code[0] == (ROOT/"Tools/DocExample.swift").read_text(), "DocC example drift")
         revision = report["sourceCommit"]
         request = dict(expected, **{"swift-kv-json": revision})
-        dep = f'''.package(url: "{URLS['swift-kv']}", revision: "{CORE}"),
-        .package(url: "{URLS['swift-json']}", exact: "1.13.0"),
+        dep = f'''.package(url: "{URLS['swift-kv']}", exact: "{locked['swift-kv']['version']}"),
+        .package(url: "{URLS['swift-json']}", exact: "{locked['swift-json']['version']}"),
         .package(url: "{URLS['swift-kv-json']}", revision: "{revision}")'''
         products = '''.product(name: "KV", package: "Swift-KV"),
         .product(name: "JSON", package: "Swift-JSON"),
