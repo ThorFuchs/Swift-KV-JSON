@@ -5,10 +5,9 @@ Native, exact, versioned JSON exchange for finite Swift key-value collections.
 **Experimental standalone candidate; not a tagged release.** This package
 exports `KVJSON`, rather than making Swift-JSON a dependency of the KV core.
 
-- Core: [Swift-KV](https://github.com/ThorFuchs/Swift-KV) at candidate revision
-  `468458449d6f92bfd7fec24d10967b7883878571`.
-- JSON: [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) **1.13.0**, peeled
-  revision `7ee839c95df0f92c93d22e9e26e04f82fd29e83f`.
+- Core: [Swift-KV](https://github.com/ThorFuchs/Swift-KV) from 0.1.0.
+- JSON: [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) from 2.0.0.
+- `Package.resolved` names the versions this repository is tested with.
 - Compiler: Swift 6.4.2; declared Apple floors macOS 15 / iOS 18. Actual
   platform admission requires runtime/SDK evidence.
 
@@ -33,8 +32,7 @@ independent per operation, not a hard aggregate memory limit.
 
 Use an exact reviewed Git revision of this repository, not a version tag.
 Consumers that directly import KV and JSON declare those products from their
-respective packages as well. Revision-based KV admission is provisional until
-the core's own version selection is authorized.
+respective packages as well.
 
 ```sh
 swift test

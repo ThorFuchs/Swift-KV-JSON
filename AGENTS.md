@@ -9,7 +9,8 @@ semantic serialization, typed failures, finite admission and unchanged
 caller-owned data on failure. No normalization, lossy parsing, implicit
 Codable conversion, unbounded resource claim, unsafe or unchecked Sendable
 implementation. Keep tests and DocC current. Use strict Swift 6.4.2 release
-and debug, exact pins, actual remote consumers and explicit platform evidence.
+and debug, version ranges up to the next major version with a committed
+Package.resolved, actual remote consumers and explicit platform evidence.
 No tag, stable release, merge, changes to other package implementations or K2
 admission without owner authorization. Raw logs/builds stay outside Git;
 commit only compact source-bound receipts. Never infer Apple SDK/runtime pass

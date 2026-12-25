@@ -2,7 +2,7 @@
 
 Project Editor's Draft, 2026-12-18. Candidate, not a stable wire/API commitment.
 Extends [KV-K0](https://github.com/ThorFuchs/Swift-KV/blob/241857cd50b7cf884523e558ea680ce81e1e2d9f/Specification/KV-K0.md) without redefining key identity or mutations.
-Swift-JSON 1.13.0 is the first codec authority; the core stays dependency-free.
+Swift-JSON 2 is the codec authority; the core stays dependency-free.
 
 ## J01 — Document and shape
 
@@ -31,6 +31,10 @@ ordering but is failure-atomic (no map returned on failure).
 
 Encode entries in unsigned UTF-8 key order; use Swift-JSON strict compact
 JSONWriter with scalar object-key order and normalized exact decimal spelling.
+Swift-JSON 2 writes plain decimals, with an exponent only beyond 21 integer digits or
+below 10^-6: `1000`, `9.007199254740993123456789e+24`. Swift-JSON 1 wrote `1e3` and
+`9007199254740993123456789`. The values are equal, so bytes are only comparable
+between the same Swift-JSON major version.
 Same admitted semantic map with same limits and writer version MUST yield the
 same bytes, independent of insertion order or numeric lexeme; nested objects
 are compared by their semantic JSON equality, arrays preserve element order.
@@ -81,7 +85,7 @@ failure publishes no partially built result or output bytes.
 
 ## J06 — Dependency boundary
 
-KVJSON is separately resolved against the KV core and exact Swift-JSON 1.13.0;
+KVJSON is separately resolved against the KV core and Swift-JSON 2;
 no external dependency in the root KV graph. No implicit Codable contract,
 persistence, schema registry, transaction, sync, streaming or release
 admission. The standalone KVJSON manifest imports the remote KV and JSON products only. The
