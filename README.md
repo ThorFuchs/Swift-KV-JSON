@@ -2,7 +2,7 @@
 
 Native, exact, versioned JSON exchange for finite Swift key-value collections.
 
-**Experimental standalone candidate; not a tagged release.** This package
+**Experimental.** Until 1.0, a new minor version can change the API. This package
 exports `KVJSON`, rather than making Swift-JSON a dependency of the KV core.
 
 - Core: [Swift-KV](https://github.com/ThorFuchs/Swift-KV) from 0.1.0.
@@ -28,9 +28,11 @@ numbers, explicit presence and deterministic semantic serialization. It is
 materializing, not streaming or a persisted database; the resource limits are
 independent per operation, not a hard aggregate memory limit.
 
-## Candidate consumption
+## Use
 
-Use an exact reviewed Git revision of this repository, not a version tag.
+```
+.package(url: "https://github.com/ThorFuchs/Swift-KV-JSON.git", .upToNextMinor(from: "0.1.0"))
+```
 Consumers that directly import KV and JSON declare those products from their
 respective packages as well.
 
